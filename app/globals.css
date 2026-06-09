@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Xiaohongshu light skin — cream sidebar, white content, the signature
+   red accent, simple line icons. Token names kept generic so components
+   stay readable. */
+@theme inline {
+  --color-bg: #ffffff;
+  --color-bg-2: #fafafa;
+  --color-sidebar: #f7f7f7;
+  --color-surface: #f5f5f5;
+  --color-surface-2: #ebebeb;
+  --color-border: #ebebeb;
+  --color-border-strong: #d9d9d9;
+  --color-text: #222222;
+  --color-text-muted: #8a8a8a;
+  --color-text-dim: #b5b5b5;
+  --color-red: #ff2442;
+  --color-red-deep: #d9183e;
+  --color-red-tint: #ffe5ea;
+  --color-link: #1e6fbb;
+  --color-ai: #22c55e;
+  --font-sans: var(--font-noto-sc);
+}
+
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-bg-2: #fafafa;
+  --color-sidebar: #f7f7f7;
+  --color-surface: #f5f5f5;
+  --color-surface-2: #ebebeb;
+  --color-border: #ebebeb;
+  --color-border-strong: #d9d9d9;
+  --color-text: #222222;
+  --color-text-muted: #8a8a8a;
+  --color-text-dim: #b5b5b5;
+  --color-red: #ff2442;
+  --color-red-deep: #d9183e;
+  --color-red-tint: #ffe5ea;
+  --color-link: #1e6fbb;
+  --color-ai: #22c55e;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family:
+    var(--font-noto-sc),
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-red-tint);
+  color: var(--color-red-deep);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+
+@layer utilities {
+  .bg-bg {
+    background-color: var(--color-bg);
+  }
+  .bg-bg-2 {
+    background-color: var(--color-bg-2);
+  }
+  .bg-sidebar {
+    background-color: var(--color-sidebar);
+  }
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+  .bg-surface-2 {
+    background-color: var(--color-surface-2);
+  }
+  .bg-red {
+    background-color: var(--color-red);
+  }
+  .bg-red-deep {
+    background-color: var(--color-red-deep);
+  }
+  .bg-red-tint {
+    background-color: var(--color-red-tint);
+  }
+  .bg-ai {
+    background-color: var(--color-ai);
+  }
+  .bg-ai\/10 {
+    background-color: color-mix(in oklab, var(--color-ai) 12%, transparent);
+  }
+
+  .text-text {
+    color: var(--color-text);
+  }
+  .text-text-muted {
+    color: var(--color-text-muted);
+  }
+  .text-text-dim {
+    color: var(--color-text-dim);
+  }
+  .text-red {
+    color: var(--color-red);
+  }
+  .text-red-deep {
+    color: var(--color-red-deep);
+  }
+  .text-link {
+    color: var(--color-link);
+  }
+  .text-ai {
+    color: var(--color-ai);
+  }
+  .text-bg {
+    color: var(--color-bg);
+  }
+
+  .border-border {
+    border-color: var(--color-border);
+  }
+  .border-border-strong {
+    border-color: var(--color-border-strong);
+  }
+  .border-red {
+    border-color: var(--color-red);
+  }
+
+  .hover\:bg-surface:hover {
+    background-color: var(--color-surface);
+  }
+  .hover\:bg-surface-2:hover {
+    background-color: var(--color-surface-2);
+  }
+  .hover\:bg-red-deep:hover {
+    background-color: var(--color-red-deep);
+  }
+  .hover\:bg-red-tint:hover {
+    background-color: var(--color-red-tint);
+  }
+  .hover\:text-text:hover {
+    color: var(--color-text);
+  }
+  .hover\:text-red:hover {
+    color: var(--color-red);
+  }
+  .hover\:border-red:hover {
+    border-color: var(--color-red);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade {
+  animation: fadeIn 200ms ease-out;
+}
+.animate-slide {
+  animation: slideUp 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Focus ring matching the XHS red */
+.focus-red:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
